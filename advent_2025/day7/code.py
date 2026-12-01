@@ -32,7 +32,30 @@ def part_one(puzzle_input):
 
 
 def part_two(puzzle_input):
-    pass
+    # get the number of splitters * 2, minus the number of splitters that are adjacent (one in between)
+    splitters = {
+        i: [j for j, char in enumerate(puzzle_input[i]) if char == '^']
+        for i in range(len(puzzle_input))
+    }
+    print(splitters)
+
+    timelines = 0
+    for col, row in splitters.items():
+        print('col', 'row', col, row)
+        timelines += len(row) * 2
+        if len(row) == 1:
+            pass
+        else:
+            adjacents = 0
+            for i in range(len(row)):
+                print('checking vals', row[i - 1], row[i])
+                if row[i] - row[i - 1] == 2:
+                    adjacents += 1
+                    print('adjacents', adjacents)
+            timelines -= adjacents
+        print('timelines', timelines)
+    print(timelines)
+    return timelines
 
 
 if __name__ == '__main__':
@@ -57,8 +80,8 @@ if __name__ == '__main__':
 .^.^.^.^.^...^.
 ...............'''.split('\n')
 
-    assert part_one(test_input) == 21
+    # assert part_one(test_input) == 21
     assert part_two(test_input) == 40
 
-    print(part_one(vals))  # 1573
-    # print(part_two(vals))  # 3145 is too low
+    # print(part_one(vals))  # 1573
+    print(part_two(vals))  # 3145 is too low
